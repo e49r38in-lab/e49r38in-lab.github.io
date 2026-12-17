@@ -56,7 +56,7 @@
           <dd>
             상품·장바구니·주문·주문 상태 이력·리뷰·행동 로그를 구현했습니다.
             실제 MySQL 8.4에 붙여 테스트 34개를 통과시켰고, Flyway 마이그레이션과 <code>ddl-auto=validate</code>로 스키마를 코드와 맞췄습니다.
-            요청 추적을 위해 <code>X-Request-Id</code>를 전 구간에 전달하고 ECS 형식 JSON 로그를 남겼으며, Dockerfile과 GitHub Actions 워크플로 3개, 운영 절차를 정리한 RUNBOOK 253줄을 작성했습니다.
+            요청 추적을 위해 <code>X-Request-Id</code>를 전 구간에 전달하고 ECS 형식 JSON 로그를 남겼으며, Dockerfile과 GitHub Actions 워크플로 1개(잡 3개: MySQL 8.4 테스트 · 빈 DB 기동 스모크 · 이미지 빌드), 운영 절차를 정리한 RUNBOOK 253줄을 작성했습니다.
             결제는 실제 PG 연동이 아니라 <strong>모의(Mock) 결제</strong>입니다.
           </dd>
         </div>
