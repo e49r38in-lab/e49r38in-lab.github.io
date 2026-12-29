@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Meta OAuth callback</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:640px;margin:48px auto;padding:0 16px;color:#111}
+  pre{background:#f4f4f5;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+</style>
+</head>
+<body>
+<h1>Meta OAuth callback</h1>
+<p>Meta 로그인 후 돌아오는 페이지입니다. 주소에 담겨 온 파라미터만 화면에 표시하며, 아무것도 저장하거나 전송하지 않습니다.</p>
+<pre id="out">(waiting)</pre>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  var keys = ['code','state','error','error_reason','error_description'];
+  var lines = [];
+  for (var i=0;i<keys.length;i++){ if (p.has(keys[i])) lines.push(keys[i] + ': ' + p.get(keys[i])); }
+  document.getElementById('out').textContent = lines.length ? lines.join('\n') : '(no parameters)';
+})();
+</script>
+</body>
+</html>
